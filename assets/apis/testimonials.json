@@ -1,20 +1,20 @@
 [
-    {
-        "id": 1,
-        "name": "James",
-        "comment": "Travelya opened my eyes to a world of possibilities! Their travel guides and itineraries helped me plan the most amazing trip to Greece. Exploring the charming alleys of Oia and witnessing the mesmerizing sunsets were truly unforgettable. Thanks to Travelya, I had the trip of a lifetime.",
-        "image": "./assets/images/Testi-01.jpg"
-    },
-    {
-        "id": 2,
-        "name": "Emily",
-        "comment": "I've been following Travelya's travel blog for a while now, and it has become my go-to source for wanderlust inspiration. The captivating stories and stunning photos from places like Petra fuel my passion for travel and constantly remind me of the beauty that awaits beyond my doorstep.",
-        "image": "./assets/images/Testi-02.jpg"
-    },
-    {
-        "id": 3,
-        "name": "Sarah and Mark",
-        "comment": "Booking my dream vacation to the Maldives was made a breeze with Travelya!  Their detailed recommendations and tips for the best overwater villas and water activities made our trip extraordinary.  The experience of snorkeling in the crystal-clear waters and relaxing on the picturesque beaches was simply magical. Thank you, Travelya, for helping us create memories that will last a lifetime!",
-        "image": "./assets/images/Testi-03.jpg"
-    }
+  {
+    "id": 1,
+    "name": "Anh Hưng",
+    "comment": "Mình đã dành cả buổi chiều chỉ để lang thang trong động Huyền Không và ngắm nhìn những tấm bia Ma Nhai. Thật sự nổi da gà! Khi ánh nắng rọi qua vòm hang chiếu xuống những dòng chữ Hán cổ khắc sâu vào vách đá rêu phong, mình cảm giác như đang được đối thoại với người xưa vậy. Không chỉ là một danh thắng, nơi này thực sự là một bảo tàng ký ức sống động mà ai yêu lịch sử cũng phải đến một lần.",
+    "image": "./assets/images/anh_nghia.jpg"
+  },
+  {
+    "id": 2,
+    "name": "Cô Loan(Hà Nội)",
+    "comment": "Ở cái tuổi 60 này, tôi đi nhiều nơi rồi nhưng hiếm nơi nào mang lại cảm giác bình yên như dưới gốc Cây Đa Sộp sau chùa Linh Ứng. Đứng trước bộ rễ khổng lồ 600 năm tuổi bám chặt vào vách núi đá vôi, tôi thấy con người thật nhỏ bé. Gió biển thổi vào mát rượi, tiếng chuông chùa vang vọng, mọi lo toan đời thường dường như tan biến hết. Một nơi tuyệt vời để chữa lành tâm hồn.",
+    "image": "./assets/images/co_loan.jpg"
+  },
+  {
+    "id": 3,
+    "name": "Anh Nghĩa",
+    "comment": "Ban đầu vợ chồng mình sợ các bé sẽ chán khi đi chùa, nhưng không ngờ các con lại thích thú đến thế. Đặc biệt là khu vực Cây Thị ở chùa Tam Thai. Các bé cứ tò mò sờ tay vào lớp vỏ cây xù xì hơn 200 năm tuổi và nghe hướng dẫn viên kể về những thăng trầm lịch sử mà cây đã chứng kiến. Chuyến đi vừa là du lịch, vừa là bài học thực tế về di sản và thiên nhiên rất ý nghĩa cho con trẻ.",
+    "image": "./assets/images/anh_hung.jpg"
+  }
 ]

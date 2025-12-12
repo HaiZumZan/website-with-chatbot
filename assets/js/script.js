@@ -1,8 +1,10 @@
 import Destination from "./destination.js";
 import DestinationText from "./destiText.js";
 import DestinationBg from "./destiBg.js";
+import DestinationDetail from "./destiDetail.js";
 import Blog from "./blog.js";
 import Testimonial from "./testimonial.js";
+import { initChatbot } from "./chatWidget.js";
 
 const navBar = document.querySelector(".header"),
     menuBtn = document.querySelector(".header__menu-icon"),
@@ -15,6 +17,8 @@ const navBar = document.querySelector(".header"),
     testiSliderWrapper = document.querySelector(".testimonials__wrapper"),
     scrollUpBtn = document.querySelector(".scroll-up");
 
+const treeDetailsContent = document.getElementById("tree-details-content");
+const exploreDestiBtn = document.getElementById("exploreDestiBtn");    
 const DESTINATIOS_API = "../assets/apis/destinations.json";
 const BLOG_API = "../assets/apis/blogs.json";
 const TESTIMONIALS_API = "../assets/apis/testimonials.json";
@@ -28,15 +32,25 @@ menuBtn.addEventListener("click", () => document.body.classList.add("menu-toggle
 
 closeMenuBtn.addEventListener("click", () => document.body.classList.remove("menu-toggled"));
 
+/* Tìm hàm changeHeaderBg trong script.js và thay thế bằng nội dung này */
+
 function changeHeaderBg() {
-    const scrollY = window.scrollY;
-    if (scrollY > 100) {
-        navBar.style.backgroundColor = "var(--blue-60-opcty-70)";
-        navBar.style.backdropFilter = "blur(20px)";
-    } else {
-        navBar.style.backgroundColor = "transparent";
-        navBar.style.backdropFilter = "blur(0px)";
-    }
+    // const scrollY = window.scrollY;
+    // if (scrollY > 100) {
+    //     // Khi lướt xuống > 100px
+        
+    //     // 1. Đổi nền sang màu trắng nhạt (rgba 255,255,255 với độ trong suốt 0.9)
+    //     navBar.style.backgroundColor = "rgba(255, 255, 255, 0.95)"; 
+        
+    //     // 2. Thêm hiệu ứng mờ và bóng đổ nhẹ cho đẹp
+    //     navBar.style.backdropFilter = "blur(10px)";
+    //     navBar.style.boxShadow = "0 2px 10px rgba(0, 0, 0, 0.1)";
+    // } else {
+    //     // Khi ở trên cùng (trạng thái mặc định)
+    //     navBar.style.backgroundColor = "transparent";
+    //     navBar.style.backdropFilter = "none";
+    //     navBar.style.boxShadow = "none";
+    // }
 }
 
 /* ============== Home Section ============== */
@@ -45,6 +59,7 @@ const thumbnailsSwiper = new Swiper(".home__thumbnails", {
     slidesPerView: 3.5,
     spaceBetween: 20,
     loop: true,
+    watchSlidesProgress: true,
     effect: "carousel",
     allowTouchMove: false,
     autoplay: {
@@ -72,35 +87,96 @@ thumbnailsSwiper.on("slideChange", () => {
 
 /* ============== About Section ============== */
 /* ScrollReveal JS */
+sr.reveal(".details__header", { delay: 100 });
+sr.reveal(".detail__card", { interval: 200, origin: "bottom" });
 sr.reveal(".about__text", { origin: "left" });
 sr.reveal(".about__image", { origin: "right" });
 /* ============== Destinations Section ============== */
 
 async function renderDestinations() {
-    const respone = await fetch(DESTINATIOS_API);
-    const data = await respone.json();
-    data.map((desti) => {
-        destiSliderWrapper.innerHTML += Destination(desti);
-        destinationsText.innerHTML += DestinationText(desti);
-        destinationsBg.innerHTML += DestinationBg(desti);
+    if (!destiSliderWrapper) return;
+    
+    const response = await fetch(DESTINATIOS_API);
+    const data = await response.json();
+    
+    // Render Slider, Text, Background VÀ Detail
+    data.map((desti, index) => {
+        // Gán ID ảo theo index (0, 1, 2...) để dễ map với slider
+        const destiWithIndex = { ...desti, id: index }; 
+        
+        destiSliderWrapper.innerHTML += Destination(destiWithIndex);
+        destinationsText.innerHTML += DestinationText(destiWithIndex);
+        destinationsBg.innerHTML += DestinationBg(destiWithIndex);
+        
+        // Render phần chi tiết (tất cả đều hiển thị)
+        if (treeDetailsContent) {
+            treeDetailsContent.innerHTML += DestinationDetail(destiWithIndex);
+        }
     });
+
     const destiSwiper = new Swiper(".destinations__slider", {
         effect: "cards",
         grabCursor: true,
         centeredSlides: true,
+        // Thêm hashNavigation để dễ theo dõi nếu cần
+        hashNavigation: { watchState: true },
+        speed: 500,
     });
-    document.querySelectorAll(".destination-text")[0].classList.add("active");
-    document.querySelectorAll(".destination-bg")[0].classList.add("active");
+
+    // Kích hoạt slide đầu tiên
+    const texts = document.querySelectorAll(".destination-text");
+    const bgs = document.querySelectorAll(".destination-bg");
+    // const details = document.querySelectorAll(".tree-detail-section"); // Lấy tất cả các section chi tiết
+
+    if(texts.length > 0) texts[0].classList.add("active");
+    if(bgs.length > 0) bgs[0].classList.add("active");
+    //if(details.length > 0) details[0].style.display = "block"; // Hiện chi tiết cây đầu tiên
+
+    // Xử lý khi lướt Slider
     destiSwiper.on("slideChange", () => {
-        let realIndex = destiSwiper.realIndex,
-            prevRealIndex = destiSwiper.previousRealIndex;
-        document.querySelectorAll(".destination-text")[prevRealIndex].classList.remove("active");
-        document.querySelectorAll(".destination-bg")[prevRealIndex].classList.remove("active");
-        document.querySelectorAll(".destination-text")[realIndex].classList.add("active");
-        document.querySelectorAll(".destination-bg")[realIndex].classList.add("active");
+        let realIndex = destiSwiper.realIndex;
+        let prevRealIndex = destiSwiper.previousRealIndex;
+
+        // Xử lý Text và BG (giữ nguyên logic cũ)
+        if(texts[prevRealIndex]) texts[prevRealIndex].classList.remove("active");
+        if(bgs[prevRealIndex]) bgs[prevRealIndex].classList.remove("active");
+        if(texts[realIndex]) texts[realIndex].classList.add("active");
+        if(bgs[realIndex]) bgs[realIndex].classList.add("active");
+
+        // Xử lý phần Chi tiết (Logic Mới)
+        // Ẩn chi tiết cũ
+        if(details[prevRealIndex]) {
+            details[prevRealIndex].style.display = "none";
+            details[prevRealIndex].classList.remove("animate-fade-in");
+        }
+        // Hiện chi tiết mới tương ứng với slide đang chọn
+        if(details[realIndex]) {
+            details[realIndex].style.display = "block";
+            details[realIndex].classList.add("animate-fade-in");
+        }
     });
+
     sr.reveal(".destinations__slider");
     sr.reveal(".destinations__text");
+    sr.reveal("#exploreDestiBtn", { delay: 400 }); // Hiệu ứng cho nút bấm
+
+    /* --- LOGIC CHO NÚT KHÁM PHÁ (EXPLORE) --- */
+    if (exploreDestiBtn) {
+        exploreDestiBtn.addEventListener("click", () => {
+            // Lấy index hiện tại của slider
+            const activeIndex = destiSwiper.realIndex;
+            
+            // Tìm đến phần tử chi tiết tương ứng (đã được render và hiển thị ở trên)
+            const targetSection = document.getElementById(`detail-${activeIndex}`);
+            
+            if (targetSection) {
+                targetSection.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+            }
+        });
+    }
 }
 
 /* ============== Blog Section ============== */
@@ -172,9 +248,26 @@ window.addEventListener("scroll", () => {
 });
 
 window.addEventListener("load", () => {
+     initChatbot();
     renderDestinations();
     renderBlogs();
     renderTestmonials();
     activeScroll();
-    document.querySelector(".home__thumbnails").classList.add("reveal");
+    const homeThumbnails = document.querySelector(".home__thumbnails");
+    if (homeThumbnails) {
+        homeThumbnails.classList.add("reveal");
+    }
+    
+   
 });
+
+/* ============== Ma Nhai Detail Scroll ============== */
+const exploreBtn = document.getElementById("exploreBtn");
+const detailSection = document.getElementById("ma-nhai-details");
+
+if (exploreBtn && detailSection) {
+    exploreBtn.addEventListener("click", () => {
+        // Lướt xuống mượt mà
+        detailSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+}

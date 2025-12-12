@@ -8,7 +8,9 @@
     scroll-behavior: smooth;
     font-family: var(--font-family-montserrat);
 }
-
+html {
+  scroll-behavior: smooth;
+}
 body {
     background-color: var(--body-bg);
     background-image: url("../images/topography.svg");
@@ -19,34 +21,45 @@ body {
 .header {
     display: flex;
     justify-content: center;
-    position: fixed;
+    position: absolute;
     top: 0;
+    left: 0;
+    width: 100%;
     height: var(--header-height);
     transition: background var(--default-duration) ease;
     z-index: 1000;
+    /* Để header luôn màu trắng nhạt */
+    background-color: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
 }
 
 .header__container {
-    display: flex;
+    display: flex ;
     justify-content: space-between;
     align-items: center;
     column-gap: 2rem;
     height: 100%;
+    padding-left: 10px; 
+    padding-right: var(--padding-1);
     padding-inline: var(--padding-1);
 }
 
 .header__logo {
     display: flex;
-    justify-content: center;
-    position: absolute;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    justify-content: start; /* Căn logo sang trái */
+    align-items: center;
+    position: relative; /* Đổi từ absolute sang relative */
+    width: 80px; 
+    height: 100px;
+    margin-top: 15px;
     z-index: 1;
 }
 
 .header__logo img {
-    height: 100%;
+    width: 100%;
+    height: auto; /* Giảm một chút để không bị sát lề trên dưới */
+    object-fit: contain;
 }
 
 .header__links-mobile {
@@ -54,12 +67,14 @@ body {
 }
 
 .header__links {
-    list-style: none;
+   list-style: none;
     display: flex;
     position: relative;
-    justify-content: space-between;
-    width: 100%;
-    max-width: 350px;
+    justify-content: flex-end; /* Đẩy menu sang phải */
+    align-items: center;
+    width: auto; /* Bỏ width 100% */
+    max-width: none; /* Bỏ giới hạn độ rộng */
+    gap: 2rem; /* Khoảng cách giữa các link */
     z-index: 2;
 }
 
@@ -68,7 +83,7 @@ body {
     font-size: calc(var(--font-size-1) * 1.1);
     font-weight: var(--font-sime-bold);
     text-transform: capitalize;
-    color: var(--text-light);
+    color: var(--text-dark);
 }
 
 .header__link a::before {
@@ -77,7 +92,7 @@ body {
     width: 0;
     height: 2.5px;
     bottom: -5px;
-    background-color: var(--white-100);
+    background-color: #000000;
     transition: width var(--default-duration);
 }
 
@@ -89,6 +104,8 @@ body {
 .header__menu-icon {
     display: none;
 }
+
+
 
 @media screen and (max-width: 992px) {
     .header__links {
@@ -407,8 +424,8 @@ body {
     display: flex;
     align-items: center;
     position: relative;
-    width: 50%;
-    min-height: 225px;
+    width: 100%;
+    min-height: 300px;
     z-index: 10;
 }
 
@@ -526,6 +543,351 @@ body {
 }
 
 /* ============= END BLOG SECTION ============= */
+
+/* Thêm vào cuối file style.css */
+
+/* ============= TREE DETAIL SECTION ============= */
+.tree-details-container {
+    padding-block: 4rem;
+    background-color: #f9f9f9;
+    backdrop-filter: blur(10px);
+    min-height: 60vh; /* Chiều cao tối thiểu để scroll trông mượt */
+    margin-top: 2rem;
+    border-top: 1px solid var(--blue-60-opcty-70);
+}
+
+.tree-detail-section {
+   /* Tạo khoảng cách lớn giữa các cây */
+    padding-bottom: 4rem;
+    margin-bottom: 4rem;
+    
+    /* Tạo đường kẻ ngăn cách mờ mờ bên dưới mỗi cây */
+    border-bottom: 1px dashed var(--blue-60-opcty-70);
+}
+
+/* --- KHUNG BÀI VIẾT (ARTICLE) --- */
+.tree-article {
+    background-color: var(--white-100);
+    max-width: 900px; /* Giới hạn chiều rộng để giống trang báo, dễ đọc */
+    margin: 0 auto 5rem auto; /* Căn giữa và cách bài dưới 5rem */
+    padding: 3rem;
+    border-radius: 4px; /* Bo góc nhẹ hoặc để vuông cho giống báo giấy */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05); /* Bóng đổ rất nhẹ */
+    scroll-margin-top: 120px; /* Khi cuộn tới thì chừa header ra */
+}
+
+/* --- HEADER BÀI VIẾT --- */
+.article__header {
+    text-align: left;
+    margin-bottom: 2rem;
+    border-bottom: 2px solid var(--blue-60);
+    padding-bottom: 1rem;
+}
+
+.article__number {
+    font-size: 4rem;
+    font-weight: 800;
+    color: var(--blue-60-opcty-70);
+    display: block;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+}
+
+.article__title {
+    font-size: 2.5rem;
+    color: var(--text-dark);
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+/* --- ẢNH LỚN (FEATURE IMAGE) --- */
+.article__feature-image {
+    width: 100%;
+    margin-bottom: 2.5rem;
+}
+
+.article__feature-image img {
+    width: 100%;
+    height: auto; /* Chiều cao tự động theo tỉ lệ ảnh */
+    max-height: 600px; /* Giới hạn chiều cao nếu ảnh quá dài */
+    object-fit: cover;
+    border-radius: 4px;
+    display: block;
+}
+
+.article__caption {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    color: #666;
+    font-style: italic;
+    background-color: #f0f0f0;
+    padding: 8px 15px;
+    border-left: 3px solid var(--blue-70);
+    display: inline-block; /* Ôm sát nội dung text */
+}
+
+/* --- PHẦN THÔNG SỐ (SPECS BOX) --- */
+.article__specs-box {
+    background-color: var(--skyBlue-100);
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    border: 1px dashed var(--blue-60);
+}
+
+.spec-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.spec-item .label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: var(--blue-70);
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.spec-item .value {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+/* --- NỘI DUNG CHỮ (BODY TEXT) --- */
+.article__content-text {
+    font-size: 1.15rem; /* Chữ to rõ dễ đọc */
+    line-height: 1.8; /* Khoảng cách dòng thoáng */
+    color: #333;
+    text-align: justify;
+}
+
+.article__content-text p {
+    margin-bottom: 1.5rem;
+}
+
+/* --- ĐƯỜNG KẺ KẾT THÚC --- */
+.article__divider {
+    text-align: center;
+    margin-top: 3rem;
+    color: var(--blue-60-opcty-70);
+    font-size: 1.5rem;
+    position: relative;
+}
+
+.article__divider::before,
+.article__divider::after {
+    content: "";
+    display: inline-block;
+    width: 100px;
+    height: 1px;
+    background-color: var(--blue-60-opcty-70);
+    vertical-align: middle;
+    margin: 0 15px;
+}
+
+
+.tree-detail-section:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.detail__header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.detail__header .section__title {
+    color: var(--blue-80);
+    font-size: var(--font-size-2);
+}
+
+.detail__header .divider {
+    width: 100px;
+    height: 4px;
+    background-color: var(--blue-60);
+    margin: 1rem auto;
+    border-radius: var(--border-rounded);
+}
+
+.detail__body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3rem;
+}
+
+.detail__info {
+    max-width: 800px;
+    text-align: justify;
+    font-size: var(--font-size-1);
+    line-height: 1.8;
+    color: var(--text-dark);
+}
+
+.detail__specs {
+    list-style: none;
+    margin-top: 2rem;
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.detail__specs li {
+    background-color: var(--white-100);
+    padding: 10px 20px;
+    border-radius: 50px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    color: var(--blue-80);
+    font-weight: 600;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Container chứa danh sách ảnh */
+.article__gallery-container {
+    width: 100%;
+    margin-bottom: 2rem;
+}
+
+/* Khối bao gồm: 1 Ảnh + 1 Chú thích (nếu có) */
+.article__image-block {
+    display: flex;
+    flex-direction: column;
+    /* Khoảng cách giữa các khối ảnh với nhau */
+    margin-bottom: 2.5rem; 
+}
+
+/* Style cho ảnh */
+.article__image-block img {
+    /* width: 100%; */
+    height: auto;
+    /* object-fit: cover; */
+    border-radius: 4px;
+    display: block;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    max-width: 100%;
+    height: auto;
+    max-height: 600px;
+    margin: 0 auto;
+    display: block;
+}
+
+/* Style cho dòng chú thích */
+.article__caption {
+    margin-top: 0.8rem; /* Khoảng cách từ ảnh xuống chữ */
+    font-size: 0.95rem; /* Cỡ chữ vừa phải */
+    color: #555;        /* Màu chữ xám đen nhẹ */
+    font-style: italic; /* Chữ nghiêng cho giống chú thích báo */
+    background-color: #f4f4f4; /* Nền xám nhạt */
+    padding: 10px 15px;
+    border-left: 4px solid var(--blue-70); /* Đường viền xanh bên trái tạo điểm nhấn */
+    border-radius: 0 4px 4px 0;
+    line-height: 1.5;
+    text-align: left;
+    width: fit-content; /* Độ rộng vừa đủ với nội dung text (hoặc xóa đi nếu muốn full width) */
+    max-width: 100%;
+}
+
+/* Kết thúc phần chú thích ảnh */
+
+/* --- Phần nội dung chữ --- */
+.detail__text-content {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: justify;
+    line-height: 1.8;
+    color: var(--text-dark);
+    font-size: 1.1rem;
+}
+
+.detail__text-content p {
+    margin-bottom: 1.5rem; /* Khoảng cách giữa các đoạn văn */
+}
+
+/* --- Phần Ảnh chi tiết (Gallery) --- */
+.detail__gallery {
+    display: grid;
+    /* Tự động chia cột: Ảnh nhỏ nhất là 300px, tự dàn đều */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 1000px;
+}
+
+.gallery__item {
+    border-radius: 15px;
+    overflow: hidden;
+    height: 250px; /* Chiều cao cố định cho ảnh đều nhau */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.gallery__item:hover {
+    transform: scale(1.03); /* Phóng to nhẹ khi di chuột */
+}
+
+.gallery__item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Đảm bảo ảnh đầy khung, không bị méo */
+}
+
+/* Hiệu ứng Fade In khi chuyển slide */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.8s ease forwards;
+}
+
+/* Điều chỉnh lại layout destinations một chút để nút bấm đẹp hơn */
+.destinations__text-wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    /* align-items: flex-start; */ /* Nếu muốn nút căn trái */
+}
+
+/* Responsive cho phần chi tiết */
+@media screen and (max-width: 768px) {
+    .destinations__text-wrapper {
+        width: 100% !important;
+        text-align: center;
+        align-items: center;
+    }
+    
+    .detail__body {
+        flex-direction: column;
+    }
+
+    .tree-article {
+        padding: 1.5rem;
+        margin-bottom: 3rem;
+    }
+    .article__title {
+        font-size: 1.8rem;
+    }
+    .article__number {
+        font-size: 3rem;
+    }
+    .article__specs-box {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+}
+
+/* END TREE DETAIL SECTION  */
+
 
 /* ============= START TESTIMONAILS SECTION ============= */
 
@@ -770,3 +1132,194 @@ body {
     z-index: 500;
     pointer-events: all;
 }
+
+
+/*============= CHAT BOT =============*/
+/* ============ CHATBOT STYLES ============ */
+.chatbox {
+    position: fixed;
+    /* Nằm cao hơn nút Scroll Up (thường là 30px) */
+    bottom: 90px; 
+    right: 30px;
+    z-index: 9999; /* Đảm bảo luôn nổi trên cùng */
+}
+
+/* CONTENT IS CLOSE */
+.chatbox__support {
+    display: flex;
+    flex-direction: column;
+    background: #f9f9f9;
+    width: 300px;
+    height: 350px;
+    z-index: -123456;
+    opacity: 0;
+    transition: all .5s ease-in-out;
+    
+    /* Vị trí khung chat khi mở */
+    position: fixed;
+    bottom: 150px; /* Cao hơn icon chat một chút */
+    right: 30px;
+    
+    box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.1);
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+    
+    transform: scale(0.5);
+    transform-origin: bottom right;
+    pointer-events: none; /* Không chặn click khi ẩn */
+}
+
+/* CONTENT IS OPEN */
+.chatbox--active {
+    opacity: 1;
+    transform: scale(1);
+    z-index: 123456;
+    pointer-events: all;
+}
+
+/* BUTTON */
+.chatbox__button {
+    text-align: right;
+}
+
+/* Trong file assets/css/style.css */
+
+.chatbox__button button img {
+    width: 100%;   
+    height: 100%;  
+    object-fit: cover; 
+    border-radius: 50%; 
+}
+
+.chatbox__button button,
+.chatbox__button button:focus,
+.chatbox__button button:visited {
+    padding: 10px;
+    background: white;
+    border: none;
+    outline: none;
+    border-radius: 50%; /* Hình tròn */
+    box-shadow: 0px 10px 15px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+}
+
+.chatbox__button button:hover {
+    transform: scale(1.1);
+}
+
+/* HEADER */
+.chatbox__header {
+    background: var(--primaryGradient, linear-gradient(93.12deg, #581B98 0.52%, #9C1DE7 100%));
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 20px;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    box-shadow: var(--primaryBoxShadow);
+}
+
+.chatbox__image--header {
+    margin-right: 10px;
+    width: 50px;       
+    height: 50px;      
+    flex-shrink: 0;    
+    border-radius: 50%; 
+    overflow: hidden;   
+    border: 2px solid white; 
+}
+
+.chatbox__image--header img {
+    width: 100%;    /* Ảnh chiếm hết khung chứa */
+    height: 100%;   /* Ảnh chiếm hết khung chứa */
+    object-fit: cover; /* Quan trọng: Cắt ảnh để vừa khít khung tròn mà không bị méo */
+}
+
+.chatbox__heading--header {
+    font-size: 1.2rem;
+    color: white;
+}
+
+.chatbox__description--header {
+    font-size: .9rem;
+    color: white;
+}
+
+/* MESSAGES */
+.chatbox__messages {
+    padding: 0 20px;
+    margin-top: auto;
+    display: flex;
+    overflow-y: scroll;
+    flex-direction: column-reverse;
+    height: 100%;
+}
+
+.messages__item {
+    margin-top: 10px;
+    background: #E0E0E0;
+    padding: 8px 12px;
+    max-width: 70%;
+    width: fit-content;
+    font-size: 14px;
+}
+
+.messages__item--visitor,
+.messages__item--typing {
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    border-bottom-right-radius: 20px;
+    margin-right: auto; /* Tin nhắn của Bot nằm bên trái */
+}
+
+.messages__item--operator {
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    border-bottom-left-radius: 20px;
+    background: var(--primary, #581B98);
+    color: white;
+    margin-left: auto; /* Tin nhắn của người dùng nằm bên phải */
+}
+
+/* FOOTER */
+.chatbox__footer {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 20px;
+    background: var(--secondaryGradient);
+    box-shadow: var(--secondaryBoxShadow);
+    border-bottom-right-radius: 20px;
+    border-bottom-left-radius: 20px;
+    margin-top: 20px;
+}
+
+.chatbox__footer input {
+    width: 80%;
+    border: none;
+    padding: 10px 10px;
+    border-radius: 30px;
+    text-align: left;
+    outline: none;
+}
+
+.send__button {
+    padding: 6px;
+    background: transparent;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    color: var(--primary, #581B98);
+    font-weight: bold;
+}
+

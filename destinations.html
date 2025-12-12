@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="shortcut icon" type="image/svg+xml" href="./assets/images/faviconLight.svg" media="(prefers-color-scheme: light)" />
+        <link rel="shortcut icon" type="image/svg+xml" href="./assets/images/faviconDark.svg" media="(prefers-color-scheme: dark)" />
+        <!-- Remix Icons -->
+        <link href="https://cdn.jsdelivr.net/npm/remixicon@2.2.0/fonts/remixicon.css" rel="stylesheet" />
+        <!-- CSS -->
+        <link rel="stylesheet" href="./assets/css/style.css" />
+        <!-- JavaScript -->
+        <script src="./assets/js/swiper.js"></script>
+        <script src="./assets/js/scrollReveal.js"></script>
+        <script src="./assets/js/script.js" defer type="module"></script>
+        <title>Ma Nhai 7 cây</title>
+    </head>
+    <body>
+    <header class="header">
+            <nav class="header__container container">
+    <div class="header__logo">
+        <a href="./index.html">
+            <img src="./assets/images/Logo_danang.png" alt="Ngũ Hành Sơn" />
+        </a>
+    </div>
+
+    <ul class="header__links">
+        <li class="header__link"><a href="./index.html">Trang chủ</a></li>
+        <li class="header__link"><a href="./about.html">Bia ma nhai</a></li>
+        <li class="header__link"><a href="./destinations.html">Cây di sản</a></li>
+        <li class="header__link"><a href="#blog">Ảnh</a></li>
+        <li class="header__link"><a href="#testimonials">Cảm nhận về di sản</a></li>
+        <li class="header__link"><a href="#join">Đăng ký tham quan</a></li>
+    </ul>
+
+    <ul class="header__links-mobile">
+        <i class="ri-close-line close-icon"> </i>
+        <li class="header__link header__link-mobile"><a href="#home">Trang chủ</a></li>
+        <li class="header__link header__link-mobile"><a href="#about">Bia ma nhai</a></li>
+        <li class="header__link header__link-mobile"><a href="#destinations">Cây di sản</a></li>
+        <li class="header__link header__link-mobile"><a href="#blog">Ảnh</a></li>
+        <li class="header__link header__link-mobile"><a href="#testimonials">Cảm nhận về di sản</a></li>
+        <li class="header__link header__link-mobile"><a href="#join">Đăng ký tham quan</a></li>
+    </ul>
+    <div class="header__menu-icon">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+</nav>
+        </header>
+
+  <!-- ============= Destinations Section ============= -->
+       <section class="destinations" id="destinations">
+    <div class="destinations__container container">
+        <div class="destinations__content">
+            <div class="destinations__slider swiper">
+                <div class="destinations__slider-wrapper swiper-wrapper"></div>
+            </div>
+            
+            <div class="destinations__text-wrapper" style="width: 50%; z-index: 10;">
+                <div class="destinations__text"></div>
+                
+                <button id="exploreDestiBtn" class="primary-btn cta-btn" style="margin-top: 2rem; position: relative; z-index: 20;">
+                    Khám phá chi tiết 
+                </button>
+            </div>
+
+            <div class="destinations__bg"></div>
+        </div>
+    </div>
+</section>
+
+<section class="tree-details-container" id="tree-details-view">
+    <div class="container">
+        <div id="tree-details-content"></div>
+    </div>
+</section>
+
+
+<!-- ============= Blog Section ============= -->
+        <section class="blogs" id="blog">
+            <div class="blogs__container container">
+                <div class="blogs__content"></div>
+            </div>
+        </section>
+
+ <!-- ============= Testimonials Section ============= -->
+
+        <section class="testimonials" id="testimonials">
+            <div class="testimonials__container container">
+                <div class="testimonials__content swiper">
+                    <div class="testimonials__wrapper swiper-wrapper"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============= Join Section ============= -->
+        <section class="join" id="join">
+            <div class="join__container container">
+                <div class="join__content">
+                    <div class="join__title">
+                        <h1>
+                           Tận hưởng trọn vẹn chuyến du lịch  
+                        </h1>
+                    </div>
+                    <form class="form" autocomplete="off">
+                        <input type="text" class="form__input" id="email" placeholder="Nhập email của bạn" />
+                        <button class="form__btn cta-btn primary-btn">Đăng ký ngay</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ============= Footer Section ============= -->
+ <footer class="footer">
+            <div class="footer__container container">
+                <div class="footer__content">
+                    <div class="footer__col">
+                        <div class="footer__logo">
+                            <img src="./assets/images/Logo_danang.png" alt="Ngũ Hành Sơn" />
+                        </div>
+                        <div class="footer__description">
+                            <p>Explore the World with Travelya.</p>
+                        </div>
+                    </div>
+                    <div class="footer__col">
+                        <div class="footer__title">
+                            <h3>Company</h3>
+                        </div>
+                        <ul class="footer__links">
+                            <li class="footer__link"><a href="#home">Home</a></li>
+                            <li class="footer__link"><a href="#about">About</a></li>
+                            <li class="footer__link"><a href="#destinations">Destinations</a></li>
+                            <li class="footer__link"><a href="#blog">Blog</a></li>
+                            <li class="footer__link"><a href="#testimonials">Testimonials</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer__col">
+                        <div class="footer__title">
+                            <h3>Support</h3>
+                        </div>
+                        <ul class="footer__links">
+                            <li class="footer__link"><a href="#">FAQ</a></li>
+                            <li class="footer__link"><a href="#">Privacy Policy</a></li>
+                            <li class="footer__link"><a href="#">Terms of Service</a></li>
+                            <li class="footer__link"><a href="#">Feedbacke</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer__col">
+                        <div class="footer__title">
+                            <h3>Follow Us</h3>
+                        </div>
+                        <ul class="footer__links social-media">
+                            <li class="footer__link">
+                                <a href="#"><i class="ri-facebook-circle-line"></i></a>
+                            </li>
+                            <li class="footer__link">
+                                <a href="#"><i class="ri-instagram-line"></i></a>
+                            </li>
+                            <li class="footer__link">
+                                <a href="#"><i class="ri-twitter-line"></i></a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer__copyRight">
+                    <p>&copy; 2023 <span>CodingWeb</span> All Rights Reserved</p>
+                </div>
+            </div>
+        </footer>
+
+        <!-- ============= Scroll Up Button ============= -->
+        <button class="scroll-up primary-btn"><i class="ri-arrow-up-line"></i></button>
+    </body>
+</html>
+
+    
