@@ -3,3 +3,4 @@ torch
 nltk
 flask-cors
 numpy
+gunicorn
