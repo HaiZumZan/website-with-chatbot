@@ -271,3 +271,61 @@ if (exploreBtn && detailSection) {
         detailSection.scrollIntoView({ behavior: "smooth", block: "start" });
     });
 }
+
+
+/* ============== Smart Map Direction Logic ============== */
+const directionBtn = document.getElementById("smartDirectionBtn");
+const errorMsg = document.getElementById("locationError");
+
+if (directionBtn) {
+    directionBtn.addEventListener("click", () => {
+        // 1. Tọa độ đích: Ngũ Hành Sơn (Lấy từ iframe của bạn)
+        const destLat = 16.003863; 
+        const destLng = 108.262443;
+
+        // Đổi nội dung nút để người dùng biết đang xử lý
+        const originalText = directionBtn.innerHTML;
+        directionBtn.innerHTML = '<i class="ri-loader-4-line ri-spin"></i> Đang tìm vị trí...';
+        
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    // Thành công: Lấy tọa độ người dùng
+                    const userLat = position.coords.latitude;
+                    const userLng = position.coords.longitude;
+
+                    // Tạo link Google Maps chỉ đường
+                    // api=1: Dùng version mới
+                    // origin: Điểm đi
+                    // destination: Điểm đến
+                    // travelmode=driving: Mặc định đi xe (có thể bỏ để Google tự chọn)
+                    const mapUrl = `https://www.google.com/maps/dir/?api=1&origin=${userLat},${userLng}&destination=${destLat},${destLng}&travelmode=driving`;
+
+                    // Mở tab mới
+                    window.open(mapUrl, '_blank');
+
+                    // Trả lại nút như cũ
+                    directionBtn.innerHTML = originalText;
+                    if(errorMsg) errorMsg.style.display = 'none';
+                },
+                (error) => {
+                    // Thất bại (Người dùng từ chối hoặc lỗi trình duyệt)
+                    console.error("Lỗi định vị:", error);
+                    directionBtn.innerHTML = originalText;
+                    
+                    // Fallback: Mở Google Maps chỉ với điểm đến (để người dùng tự nhập điểm đi)
+                    const fallbackUrl = `https://www.google.com/maps/search/?api=1&query=${destLat},${destLng}`;
+                    window.open(fallbackUrl, '_blank');
+
+                    if(errorMsg) {
+                        errorMsg.innerText = "Không thể lấy vị trí tự động. Đã mở bản đồ vị trí đến.";
+                        errorMsg.style.display = 'block';
+                    }
+                }
+            );
+        } else {
+            alert("Trình duyệt của bạn không hỗ trợ định vị.");
+            directionBtn.innerHTML = originalText;
+        }
+    });
+}

@@ -1336,3 +1336,26 @@ body {
     font-weight: bold;
 }
 
+/* ============= MAP SECTION ============= */
+.map-container {
+    position: relative;
+    padding-bottom: 56.25%; /* Tỷ lệ 16:9 */
+    height: 0;
+    overflow: hidden;
+    border-radius: var(--border-10);
+    box-shadow: var(--shadow-primary);
+    margin-bottom: 2rem;
+}
+
+.map-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.map__action .primary-btn i {
+    font-size: 1.2rem;
+}
