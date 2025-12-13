@@ -148,27 +148,37 @@ body {
         left: 0;
         right: 0;
         height: 0;
-        background-color: var(--blue-60-opcty-70);
+        background-color: rgba(128, 177, 230, 0.95);
         backdrop-filter: blur(20px);
         overflow: hidden;
-        z-index: 5;
+        z-index: 1100;
         transition: height var(--default-duration) ease;
+        padding-top: 3rem;
     }
 
     .header__link-mobile {
-        padding: var(--padding-1);
+        padding: 1.5rem var(--padding-1);
+        text-align: center;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
     }
+
+    .header__link-mobile a {
+    font-size: 1.2rem; 
+    color: var(--white-100);
+    }
+
     .menu-toggled .header__links-mobile {
-        height: 322px;
+        height: 100vh;;
     }
     .close-icon {
         position: absolute;
         right: 1rem;
         top: 1rem;
-        font-size: var(--font-size-1-5);
+        font-size: 2rem;
         color: var(--white-100);
         cursor: pointer;
         transition: transform var(--default-duration) ease;
+        z-index: 1200;
     }
     .close-icon:hover {
         transform: rotate(180deg);
