@@ -1,0 +1,5 @@
+Flask
+torch
+nltk
+flask-cors
+numpy

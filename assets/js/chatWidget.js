@@ -82,7 +82,7 @@ export function initChatbot() {
             this.messages.push(msg1);
 
             // Gửi request đến Server Python (Cổng 5000)
-            fetch('https://gptak.onrender.com/predict', {
+            fetch('https://chatbot-website-oogx.onrender.com/predict', {
                 method: 'POST',
                 body: JSON.stringify({ message: text1 }),
                 mode: 'cors',

@@ -1,0 +1,158 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": [
+        "Xin chào",
+        "Chào bạn",
+        "Alo",
+        "Có ai ở đó không?",
+        "Hello",
+        "Hi",
+        "Chào Sam"
+      ],
+      "responses": [
+        "Chào bạn! Tôi là Sam, trợ lý ảo du lịch Ngũ Hành Sơn. Tôi có thể giúp gì cho bạn?",
+        "Xin chào! Rất vui được hỗ trợ bạn tìm hiểu về Danh thắng Ngũ Hành Sơn và 7 cây di sản.",
+        "Chào bạn, bạn cần thông tin gì về chuyến tham quan không?"
+      ]
+    },
+    {
+      "tag": "goodbye",
+      "patterns": [
+        "Tạm biệt",
+        "Bye",
+        "Hẹn gặp lại",
+        "Đi nhé",
+        "Cảm ơn nhé, bye"
+      ],
+      "responses": [
+        "Tạm biệt! Hẹn gặp lại bạn tại Ngũ Hành Sơn.",
+        "Chúc bạn một ngày tốt lành!",
+        "Rất vui được hỗ trợ bạn. Tạm biệt!"
+      ]
+    },
+    {
+      "tag": "thanks",
+      "patterns": [
+        "Cảm ơn",
+        "Thank you",
+        "Cảm ơn nhiều",
+        "Tuyệt vời",
+        "Hay quá"
+      ],
+      "responses": [
+        "Rất hân hạnh được giúp đỡ bạn!",
+        "Không có chi! Cần thêm thông tin gì cứ hỏi mình nhé.",
+        "Dạ, phục vụ bạn là niềm vui của mình."
+      ]
+    },
+    {
+      "tag": "directions",
+      "patterns": [
+        "Đường đi đến Ngũ Hành Sơn",
+        "Làm sao để đi đến đó?",
+        "Chỉ đường cho tôi đến di tích",
+        "Tôi đang ở Đà Nẵng, đi đến đó thế nào?",
+        "Vị trí của Ngũ Hành Sơn ở đâu?"
+      ],
+      "responses": [
+        "Danh thắng Ngũ Hành Sơn nằm ở số 81 đường Huyền Trân Công Chúa, phường Hòa Hải, quận Ngũ Hành Sơn, cách trung tâm Đà Nẵng khoảng 8km. Bạn có thể đi theo đường Võ Nguyên Giáp ven biển hoặc đường Lê Văn Hiến.",
+        "Bạn có thể tìm kiếm 'Ngũ Hành Sơn' trên Google Maps. Nó nằm trên tuyến đường Đà Nẵng - Hội An, rất dễ tìm!"
+      ]
+    },
+    {
+      "tag": "tree_age",
+      "patterns": [
+        "Cây bàng bao nhiêu tuổi?",
+        "Cây thị bao nhiêu năm rồi?",
+        "Tuổi thọ của các cây di sản",
+        "Mấy cây này trồng lâu chưa?",
+        "Cây đa bao nhiêu tuổi?"
+      ],
+      "responses": [
+        "Trong 7 cây di sản, có những cây tuổi đời rất cao. Ví dụ: Cây Thị ở sau chùa Tam Thai có tuổi đời hơn 200 năm, Cây Bàng trước cổng chùa cũng đã hàng trăm năm tuổi, gắn liền với lịch sử thăng trầm của danh thắng.",
+        "Các cây di sản tại đây đều là cổ thụ hàng trăm năm tuổi. Đặc biệt là Cây Thị và cụm Cây Bàng tại chùa Tam Thai đã được công nhận là Cây Di sản Việt Nam."
+      ]
+    },
+    {
+      "tag": "location_artifacts",
+      "patterns": [
+        "Bia ma nhai nằm ở đâu?",
+        "Vị trí của 7 cây di sản",
+        "Xem bia ma nhai chỗ nào?",
+        "Cây di sản trồng ở đâu trong núi?",
+        "Tìm ma nhai ở đâu?"
+      ],
+      "responses": [
+        "Hệ thống Bia Ma Nhai (văn khắc trên đá) nằm rải rác trên các vách đá, hang động tại ngọn Thủy Sơn (ví dụ: động Hoa Nghiêm, động Huyền Không).",
+        "7 cây di sản (gồm cây đa, cây thị, cây bàng...) phân bố chủ yếu ở khu vực chùa Tam Thai, cổng dẫn vào các động và sườn núi Thủy Sơn. Bạn đi theo lối cổng số 1 (cổng thang máy) lên sẽ dễ gặp nhất."
+      ]
+    },
+    {
+      "tag": "website_guide",
+      "patterns": [
+        "Hướng dẫn sử dụng trang web",
+        "Trang web này có gì?",
+        "Làm sao xem ảnh các cây?",
+        "Cách dùng web",
+        "Đăng ký tham quan thế nào?"
+      ],
+      "responses": [
+        "Trên trang web này, bạn có thể lướt xuống để xem chi tiết hình ảnh và thông tin của 7 cây di sản. Bạn cũng có thể vào mục 'Đăng ký tham quan' (Join) để để lại email nhận thông tin mới nhất.",
+        "Bạn có thể click vào menu '7 cây di sản' để xem ảnh và thông tin chi tiết. Ngoài ra mục 'Bộ ảnh' chứa các bài viết thú vị về Ngũ Hành Sơn."
+      ]
+    },
+    {
+      "tag": "ticket_price",
+      "patterns": [
+        "Giá vé tham quan bao nhiêu?",
+        "Vé vào cổng bao nhiêu tiền?",
+        "Đi thang máy hết bao nhiêu?",
+        "Có mất tiền vé không?"
+      ],
+      "responses": [
+        "Vé tham quan ngọn Thủy Sơn là 40.000đ/người lớn. Vé thang máy (nếu đi) là 15.000đ/lượt. Học sinh, sinh viên có thẻ sẽ được giảm giá.",
+        "Hiện tại vé tham quan là 40.000đ. Động Âm Phủ là 20.000đ. Bạn có thể mua vé ngay tại cổng số 1 hoặc cổng số 2."
+      ]
+    },
+    {
+      "tag": "opening_hours",
+      "patterns": [
+        "Mấy giờ mở cửa?",
+        "Giờ đóng cửa là mấy giờ?",
+        "Bây giờ còn mở cửa không?",
+        "Thời gian hoạt động"
+      ],
+      "responses": [
+        "Danh thắng Ngũ Hành Sơn mở cửa đón khách từ 7:00 sáng đến 17:30 chiều hàng ngày.",
+        "Bạn có thể tham quan từ 7h00 đến 17h30 tất cả các ngày trong tuần nhé."
+      ]
+    },
+    {
+      "tag": "elevator_info",
+      "patterns": [
+        "Có thang máy không?",
+        "Leo núi mệt không?",
+        "Người già đi được không?",
+        "Thang máy nằm ở đâu?"
+      ],
+      "responses": [
+        "Có hệ thống thang máy cao 43m đưa khách lên ngọn Thủy Sơn, rất thuận tiện cho người lớn tuổi hoặc trẻ em. Thang máy nằm ở cổng số 2 đường Huyền Trân Công Chúa.",
+        "Nếu ngại leo bộ, bạn có thể sử dụng thang máy lồng kính để lên chùa Tam Thai và ngắm cảnh biển rất đẹp."
+      ]
+    },
+    {
+      "tag": "ma_nhai_info",
+      "patterns": [
+        "Bia ma nhai là gì?",
+        "Ma nhai có ý nghĩa gì?",
+        "Tại sao gọi là ma nhai?"
+      ],
+      "responses": [
+        "Ma nhai là hệ thống 78 văn bia khắc trực tiếp trên vách đá tại Ngũ Hành Sơn, được UNESCO công nhận là Di sản tư liệu thế giới. Nó ghi lại những cảm tác của các vua chúa (như vua Minh Mạng), quan lại ngày xưa khi đến đây du ngoạn.",
+        "'Ma' là mài, 'Nhai' là vách núi. Ma nhai nghĩa là mài đá vách núi để khắc chữ. Đây là kho tàng tư liệu quý giá về lịch sử, văn hóa Phật giáo triều Nguyễn."
+      ]
+    }
+  ]
+}
