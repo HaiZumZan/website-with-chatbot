@@ -82,7 +82,7 @@ export function initChatbot() {
             this.messages.push(msg1);
 
             // Gửi request đến Server Python (Cổng 5000)
-            fetch('https://chatbot-website-oogx.onrender.com/predict', {
+            fetch('https://website-with-chatbot.onrender.com/predict', {
                 method: 'POST',
                 body: JSON.stringify({ message: text1 }),
                 mode: 'cors',
@@ -100,7 +100,7 @@ export function initChatbot() {
             }).catch((error) => {
                 console.error('Error:', error);
                 // Hiển thị thông báo lỗi nhẹ nhàng cho người dùng
-                let msgError = { name: "Sam", message: "Xin lỗi, server đang bận. Bạn hãy kiểm tra file app.py đã chạy chưa nhé!" };
+                let msgError = { name: "Sam", message: "Xin lỗi, server đang bận." };
                 this.messages.push(msgError);
                 this.updateChatText(chatbox)
                 textField.value = ''
