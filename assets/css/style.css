@@ -178,7 +178,6 @@ body {
         color: var(--white-100);
         cursor: pointer;
         transition: transform var(--default-duration) ease;
-        z-index: 1200;
     }
     .close-icon:hover {
         transform: rotate(180deg);
